@@ -38,9 +38,9 @@ const SideNavbar = document.querySelector(".side-navbar");
 // Create Items
 
 
-items.forEach((item,index) => {
+items.forEach((item, index) => {
 
-  SideNavbar.querySelector(".item-list").innerHTML += `
+    SideNavbar.querySelector(".item-list").innerHTML += `
 
     <li class="item">
 
@@ -71,12 +71,12 @@ const AccountSettings = document.querySelector(".account-settings");
 
 const fields = [
 
- {title: "First Name", class: "first-name", type: "text"},
- {title: "Last Name", class: "last-name", type: "text"},
- {title: "Email", class: "email", type: "email"},
- {title: "Phone Number", class: "phone", type: "tel"},
- {title: "Country", class: "country", type: "text"},
- {title: "City", class: "city", type: "text"}
+    { title: "First Name", class: "first-name", type: "text" },
+    { title: "Last Name", class: "last-name", type: "text" },
+    { title: "Email", class: "email", type: "email" },
+    { title: "Phone Number", class: "phone", type: "tel" },
+    { title: "Country", class: "country", type: "text" },
+    { title: "City", class: "city", type: "text" }
 
 ];
 
@@ -102,100 +102,104 @@ const CamerInput = document.querySelector("#CamerInput");
 
 
 //Activate & Deactivate Side Navbar
-Ham.addEventListener("click",() => {
+Ham.addEventListener("click", () => {
 
-SideNavbar.classList.add("active");
-Body.style.overflowY = "auto";
-SideNavbar.style.left="0";
+    SideNavbar.classList.add("active");
+    Body.style.overflowY = "auto";
+    SideNavbar.style.left = "0";
 
-Frames.forEach(Frame => {
-Frame.style.filter="brightness(70%)";});
+    Frames.forEach(Frame => {
+        Frame.style.filter = "brightness(70%)";
+    });
 
 });
 
-Cross.addEventListener("click",deactivate);
+Cross.addEventListener("click", deactivate);
 
 function deactivate() {
 
-SideNavbar.classList.remove("active");
-Body.style.overflowY = "hidden";
-SideNavbar.style.left="-280px";
+    SideNavbar.classList.remove("active");
+    Body.style.overflowY = "hidden";
+    SideNavbar.style.left = "-280px";
 
-Frames.forEach(Frame => {
-Frame.style.filter="brightness(100%)";});
+    Frames.forEach(Frame => {
+        Frame.style.filter = "brightness(100%)";
+    });
 
 }
 
 
 Frames.forEach(Frame => {
-Frame.addEventListener("click",() => {
+    Frame.addEventListener("click", () => {
 
-deactivate();
+        deactivate();
 
-});
+    });
 });
 
 
 //Click on Items
-Items.forEach((Item,index) => {
+Items.forEach((Item, index) => {
 
- Item.addEventListener("click",() => {
+    Item.addEventListener("click", () => {
 
-  Items.forEach(Item => {
-  Item.classList.remove("active");});
+        Items.forEach(Item => {
+            Item.classList.remove("active");
+        });
 
-  Frames.forEach(Frame => {
-  Frame.classList.remove("active");});
+        Frames.forEach(Frame => {
+            Frame.classList.remove("active");
+        });
 
-  Frames[index].classList.add("active");
+        Frames[index].classList.add("active");
 
-  Item.classList.add("active");
+        Item.classList.add("active");
 
-  
- });
+
+    });
 
 });
 
 
 // Open Account Settings
-Settings.addEventListener("click",() => {
+Settings.addEventListener("click", () => {
 
-Settings.querySelector(".circle").classList.add("active");
+    Settings.querySelector(".circle").classList.add("active");
 
-setTimeout(() => {
+    setTimeout(() => {
 
-  AccountSettings.classList.add("active");
-  Settings.querySelector(".circle").classList.remove("active");
+        AccountSettings.classList.add("active");
+        Settings.querySelector(".circle").classList.remove("active");
 
-},400);
+    }, 400);
 
 });
 
-BackAS.addEventListener("click",() => {
+BackAS.addEventListener("click", () => {
 
-profileEditImg.src = originalImg;
-firstInput.value = originalFirst;
-lastInput.value = originalLast;
-emailInput.value = originalEmail;
-phoneInput.value = originalPhone;
-countryInput.value = originalCountry;
-cityInput.value = originalCity;
+    profileEditImg.src = originalImg;
+    firstInput.value = originalFirst;
+    lastInput.value = originalLast;
+    emailInput.value = originalEmail;
+    phoneInput.value = originalPhone;
+    countryInput.value = originalCountry;
+    cityInput.value = originalCity;
 
-AccountSettings.classList.remove("active");
+    AccountSettings.classList.remove("active");
 
-setTimeout(() => {AccountSettings.scrollTop = 0;},400);
- 
+    setTimeout(() => { AccountSettings.scrollTop = 0; }, 400);
+
 });
 
 Sections.forEach(Section => {
 
-Section.querySelector("input").addEventListener("focus",() => {
-Section.querySelector("span").classList.add("active");
-});
+    Section.querySelector("input").addEventListener("focus", () => {
+        Section.querySelector("span").classList.add("active");
+    });
 
-Section.querySelector("input").addEventListener("blur",() => {
-Section.querySelector("span").classList.remove("active");
-});
+    Section.querySelector("input").addEventListener("blur", () => {
+        Section.querySelector("span").classList.remove("active");
+    });
 
 });
 
@@ -231,28 +235,28 @@ cityInput.value = originalCity;
 
 // Check for changes
 function checkForChanges() {
-  
-  const imgChanged = profileEditImg.src !== originalImg;
-  const firstChanged = firstInput.value !== originalFirst;
-  const lastChanged = lastInput.value !== originalLast;
-  const emailChanged = emailInput.value !== originalEmail;
-  const phoneChanged = phoneInput.value !== originalPhone;
-  const countryChanged = countryInput.value !== originalCountry;
-  const cityChanged = cityInput.value !== originalCity;
-  
-  const allFieldsFilled =
-    firstInput.value.trim() !== "" &&
-    lastInput.value.trim() !== "" &&
-    emailInput.value.trim() !== "" &&
-    phoneInput.value.trim() !== "" &&
-    countryInput.value.trim() !== "" &&
-    cityInput.value.trim() !== "";
 
-  if (allFieldsFilled && (imgChanged || firstChanged || lastChanged || emailChanged || phoneChanged || countryChanged || cityChanged)) {
-    Save.classList.add("active");
-  } else {
-    Save.classList.remove("active");
-  }
+    const imgChanged = profileEditImg.src !== originalImg;
+    const firstChanged = firstInput.value !== originalFirst;
+    const lastChanged = lastInput.value !== originalLast;
+    const emailChanged = emailInput.value !== originalEmail;
+    const phoneChanged = phoneInput.value !== originalPhone;
+    const countryChanged = countryInput.value !== originalCountry;
+    const cityChanged = cityInput.value !== originalCity;
+
+    const allFieldsFilled =
+        firstInput.value.trim() !== "" &&
+        lastInput.value.trim() !== "" &&
+        emailInput.value.trim() !== "" &&
+        phoneInput.value.trim() !== "" &&
+        countryInput.value.trim() !== "" &&
+        cityInput.value.trim() !== "";
+
+    if (allFieldsFilled && (imgChanged || firstChanged || lastChanged || emailChanged || phoneChanged || countryChanged || cityChanged)) {
+        Save.classList.add("active");
+    } else {
+        Save.classList.remove("active");
+    }
 }
 
 // Listen to input changes
@@ -266,41 +270,41 @@ profileEditImg.addEventListener("load", checkForChanges); // triggers when image
 
 // Handle camera upload
 document.querySelector(".account-settings .camera").addEventListener("click", () => {
-  CameraInput.value = "";
-  CameraInput.click();
+    CameraInput.value = "";
+    CameraInput.click();
 });
 
 CameraInput.addEventListener("change", () => {
-  const file = CameraInput.files[0];
-  if (file) {
-    const currentCamera = URL.createObjectURL(file);
-    profileEditImg.src = currentCamera; // triggers 'load' → checkForChanges()
-  }
+    const file = CameraInput.files[0];
+    if (file) {
+        const currentCamera = URL.createObjectURL(file);
+        profileEditImg.src = currentCamera; // triggers 'load' → checkForChanges()
+    }
 });
 
 // Handle Save
 Save.addEventListener("click", () => {
 
-  // Apply updates
-  document.querySelector(".account .container img").src = profileEditImg.src;
-  document.querySelector(".account-info h3").innerHTML = firstInput.value + " " + lastInput.value;
-  document.querySelector(".account-info span").innerHTML = emailInput.value;
-  
-  // Reset originals
-  originalImg = profileEditImg.src;
-  originalFirst = firstInput.value;
-  originalFirst = lastInput.value;
-  originalEmail = emailInput.value;
-  originalPhone = phoneInput.value;
-  originalCountry = countryInput.value;
-  originalCity = cityInput.value;
+    // Apply updates
+    document.querySelector(".account .container img").src = profileEditImg.src;
+    document.querySelector(".account-info h3").innerHTML = firstInput.value + " " + lastInput.value;
+    document.querySelector(".account-info span").innerHTML = emailInput.value;
 
-setTimeout(() => {
+    // Reset originals
+    originalImg = profileEditImg.src;
+    originalFirst = firstInput.value;
+    originalFirst = lastInput.value;
+    originalEmail = emailInput.value;
+    originalPhone = phoneInput.value;
+    originalCountry = countryInput.value;
+    originalCity = cityInput.value;
 
- Save.classList.remove("active");
- AccountSettings.classList.remove("active");
+    setTimeout(() => {
 
-},500);
+        Save.classList.remove("active");
+        AccountSettings.classList.remove("active");
+
+    }, 500);
 
 });
 
@@ -314,58 +318,58 @@ let isVerticalScroll = false;
 
 // Begin drag (mouse or touch)
 function startDrag(clientX, clientY) {
-  SideNavbar.style.transition = "none";
-  isDragging = true;
-  isVerticalScroll = false;
-  startX = clientX;
-  startY = clientY;
-  startLeft = parseInt(SideNavbar.style.left) || 0;
-  SideNavbar.style.cursor = "grab";
+    SideNavbar.style.transition = "none";
+    isDragging = true;
+    isVerticalScroll = false;
+    startX = clientX;
+    startY = clientY;
+    startLeft = parseInt(SideNavbar.style.left) || 0;
+    SideNavbar.style.cursor = "grab";
 }
 
 // While dragging
 function dragMove(clientX, clientY) {
-  if (!isDragging) return;
-  SideNavbar.style.cursor = "grabbing";
-  
-  const dx = clientX - startX;
-  const dy = clientY - startY;
+    if (!isDragging) return;
+    SideNavbar.style.cursor = "grabbing";
 
-  const newLeft = startLeft + dx;
+    const dx = clientX - startX;
+    const dy = clientY - startY;
 
-  if (newLeft > 0) return;
+    const newLeft = startLeft + dx;
 
-  SideNavbar.style.left = `${newLeft}px`;
+    if (newLeft > 0) return;
 
-  Frames.forEach(Frame => {
-    Frame.style.filter = `brightness(${(0.7 + 0.3 * (Math.abs(newLeft) / 280)) * 100}%)`;
-  });
+    SideNavbar.style.left = `${newLeft}px`;
+
+    Frames.forEach(Frame => {
+        Frame.style.filter = `brightness(${(0.7 + 0.3 * (Math.abs(newLeft) / 280)) * 100}%)`;
+    });
 }
 
 // End drag
 function endDrag() {
-  if (!isDragging) return;
-  isDragging = false;
-  SideNavbar.style.cursor = "grab";
-  SideNavbar.style.transition = "0.4s";
+    if (!isDragging) return;
+    isDragging = false;
+    SideNavbar.style.cursor = "grab";
+    SideNavbar.style.transition = "0.4s";
 
-  const finalLeft = parseInt(SideNavbar.style.left) || 0;
+    const finalLeft = parseInt(SideNavbar.style.left) || 0;
 
-  if (finalLeft < -120) {
-    deactivate();
-  
-  } else {
-  
-    SideNavbar.classList.add("active");
-    Body.style.overflowY = "auto";
-    SideNavbar.style.left="0";
+    if (finalLeft < -120) {
+        deactivate();
 
-  }
+    } else {
+
+        SideNavbar.classList.add("active");
+        Body.style.overflowY = "auto";
+        SideNavbar.style.left = "0";
+
+    }
 
     Frames.forEach(Frame => {
-      Frame.style.filter = "brightness(70%)";
+        Frame.style.filter = "brightness(70%)";
     });
-  }
+}
 
 
 // Mouse events
