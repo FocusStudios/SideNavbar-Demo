@@ -4,108 +4,84 @@ const ItemList = document.querySelector(".item-list");
 const Details = document.querySelector(".details");
 const details = document.querySelectorAll(".details-list");
 
-
 const SectionContainer = document.querySelector(".section-container");
 const SectionList = document.querySelector(".section-list");
 const Slides = document.querySelectorAll(".slide");
 
-
 // Create Side Navbar sections
 
 const sections = [
-
-  {icon1: "Icons/dashboard1.svg", icon2: "Icons/dashboard2.svg", title: "Dashboard"},
-  {icon1: "Icons/notifications1.svg", icon2: "Icons/notifications2.svg", title: "Notifications"},
-  {icon1: "Icons/updates1.svg", icon2: "Icons/updates2.svg", title: "Updates"},
-  {icon1: "Icons/settings1.svg", icon2: "Icons/settings2.svg", title: "Settings"},
-  {icon1: "Icons/support1.svg", icon2: "Icons/support2.svg", title: "Support"},
-  {icon1: "Icons/account1.svg", icon2: "Icons/account2.svg", title: "Account"}
-
+    {icon1: "Icons/dashboard1.svg", icon2: "Icons/dashboard2.svg", title: "Dashboard"},
+    {icon1: "Icons/notifications1.svg", icon2: "Icons/notifications2.svg", title: "Notifications"},
+    {icon1: "Icons/updates1.svg", icon2: "Icons/updates2.svg", title: "Updates"},
+    {icon1: "Icons/settings1.svg", icon2: "Icons/settings2.svg", title: "Settings"},
+    {icon1: "Icons/support1.svg", icon2: "Icons/support2.svg", title: "Support"},
+    {icon1: "Icons/account1.svg", icon2: "Icons/account2.svg", title: "Account"}
 ];
 
 sections.forEach(section => {
 
     SectionList.innerHTML += `
-
-     <li class="Section">
-
-      <img class="icon1" src="${section.icon1}">
-      <img class="icon2" src="${section.icon2}">
-
-      <span>${section.title}</span>
-
-    </li>
-
+        <li class="Section">
+            <img class="icon1" src="${section.icon1}">
+            <img class="icon2" src="${section.icon2}">
+            <span>${section.title}</span>
+        </li>
     `;
 
 });
 
 const Sections = document.querySelectorAll(".Section");
 
-
 // Create Items
 
 const items = [
-
-  {room: "Living Room", img: "Media/livingroom.jpg", temperature: "22°c", device: "Smart TV", state: "Off"},
-  {room: "Bedroom", img: "Media/bedroom.jpg", temperature: "20°c", device: "Air conditioner", state: "On"},
-  {room: "Kids Room", img: "Media/kids-room.jpg", temperature: "25°c", device: "Lights", state: "On"},
-  {room: "Desk Room", img: "Media/desk-room.jpg", temperature: "22°c", device: "Lights", state: "Off"},
-  {room: "Kitchen", img: "Media/kitchen.jpg", temperature: "26°c", device: "Microwave", state: "On"},
-  {room: "Bathroom", img: "Media/bathroom.jpg", temperature: "25°c", device: "Water Heater", state: "Off"}
-
+    {room: "Living Room", img: "Media/livingroom.jpg", temperature: "22°c", device: "Smart TV", state: "Off"},
+    {room: "Bedroom", img: "Media/bedroom.jpg", temperature: "20°c", device: "Air conditioner", state: "On"},
+    {room: "Kids Room", img: "Media/kids-room.jpg", temperature: "25°c", device: "Lights", state: "On"},
+    {room: "Desk Room", img: "Media/desk-room.jpg", temperature: "22°c", device: "Lights", state: "Off"},
+    {room: "Kitchen", img: "Media/kitchen.jpg", temperature: "26°c", device: "Microwave", state: "On"},
+    {room: "Bathroom", img: "Media/bathroom.jpg", temperature: "25°c", device: "Water Heater", state: "Off"}
 ];
-
 
 items.forEach(item => {
 
     ItemList.innerHTML += `
+        <li class="item">
+            <div class="content">
+                <img src="${item.img}">
+                <span class="room">${item.room}</span>
 
-   <li class="item">
+                <div class="Info">
+                    <section>
+                        <span>Temperature</span>
+                        <span>${item.temperature}</span>
+                    </section>
 
-    <div class="content">
+                    <section>
+                        <span>${item.device}</span>
+                        <span>${item.state}</span>
+                    </section>
+                </div>
 
-     <img src="${item.img}">
-     <span class="room">${item.room}</span>
-
-     <div class="Info">
-
-      <section>
-       <span>Temperature</span>
-       <span>${item.temperature}</span>
-      </section>
-
-      <section>
-       <span>${item.device}</span>
-       <span>${item.state}</span>
-      </section>
-
-     </div>
-
-     <svg width="133%" height="133%" viewBox="0 0 100 100">
-      <rect x="12.5" y="12.5" width="75" height="75" fill="none" stroke="url(#grad-stroke)" stroke-width="1" rx="10" ry="10" filter="url(#stroke-shadow)"/>
-     </svg>
-
-     </li>
-
-    `;
+                <svg width="133%" height="133%" viewBox="0 0 100 100">
+                    <rect x="12.5" y="12.5" width="75" height="75" fill="none" stroke="url(#grad-stroke)" stroke-width="1" rx="10" ry="10" filter="url(#stroke-shadow)"/>
+                </svg>
+            </li>
+        `;
 
 });
-
 
 const Items = document.querySelectorAll(".item");
 const Rects = document.querySelectorAll("svg rect");
 
-
 const rooms = [
-
-  ["lighting", "air-conditioner", "air-conditioner", "tv"],
-  ["lighting", "air-conditioner", "tv"],
-  ["lighting", "air-conditioner"],
-  ["lighting", "air-conditioner"],
-  ["lighting", "microwave", "kettle", "fan"],
-  ["lighting", "heater"]
-
+    ["lighting", "air-conditioner", "air-conditioner", "tv"],
+    ["lighting", "air-conditioner", "tv"],
+    ["lighting", "air-conditioner"],
+    ["lighting", "air-conditioner"],
+    ["lighting", "microwave", "kettle", "fan"],
+    ["lighting", "heater"]
 ];
 
 details.forEach((detail, i) => {
@@ -122,7 +98,6 @@ details.forEach((detail, i) => {
 
 });
 
-
 const Lightings = document.querySelectorAll(".lighting");
 const AirConditioners = document.querySelectorAll(".air-conditioner");
 const TVs = document.querySelectorAll(".tv");
@@ -131,7 +106,6 @@ const Kettle = document.querySelector(".kettle");
 const Fan = document.querySelector(".fan");
 const Heater = document.querySelector(".heater");
 
-
 // Create Lighting sections
 
 const numberOfLamps = [6, 4, 4, 2, 4, 2];
@@ -139,29 +113,24 @@ const numberOfLamps = [6, 4, 4, 2, 4, 2];
 Lightings.forEach((Lighting, index) => {
 
     Lighting.innerHTML += `
-
         <section class="title">
-         <img src="Icons/lamp.svg">
-         <span>Lighting</span>
+            <img src="Icons/lamp.svg">
+            <span>Lighting</span>
         </section>
 
         <ul>
-
             ${Array.from({length: numberOfLamps[index]}, (_, i) => `
-                  <li class="lamp">
+                <li class="lamp">
                     <section class="stroke">
-                      <div class="circle"></div>
+                        <div class="circle"></div>
                     </section>
                     <span>Lamp&nbsp;&nbsp;${i + 1}</span>
-                  </li>
+                </li>
             `).join("")}
-
         </ul>
-
     `;
 
 });
-
 
 // Create AirConditioner sections
 
@@ -170,269 +139,192 @@ const numberOfACs = ["1", "2", "", "", ""];
 AirConditioners.forEach((AirConditioner,index) => {
 
     AirConditioner.innerHTML += `
+        <section class="title">
+            <img src="Icons/air-conditioner.svg">
+            <span>Air Conditioner&nbsp;&nbsp;${numberOfACs[index]}</span>
+        </section>
 
-    <section class="title">
-     <img src="Icons/air-conditioner.svg">
-     <span>Air Conditioner&nbsp;&nbsp;${numberOfACs[index]}</span>
-    </section>
-    
-    <div class="main-container">
+        <div class="main-container">
+            <div class="container">
+                <section class="power">
+                    <img class="off" src="Icons/Off.svg">
+                    <img class="on" src="Icons/On.svg">
+                    <span>Power</span>
+                </section>
 
-     <div class="container">
+                <section class="swing">
+                    <div class="toggle">
+                        <div class="background"></div>
+                        <div class="thumb"></div>
+                    </div>
+                    <span>Swing</span>
+                </section>
+            </div>
 
-     <section class="power">
-    
-      <img class="off" src="Icons/Off.svg">
-      <img class="on" src="Icons/On.svg">
+            <section class="temperature">
+                <div class="screen">
+                    <span class="digital">22</span>
+                    <span class="degree">°C</span>
+                </div>
 
-      <span>Power</span>
-
-     </section>
-    
-     <section class="swing">
-    
-      <div class="toggle">
-       <div class="background"></div>
-       <div class="thumb"></div>
-      </div>
-    
-      <span>Swing</span>
-
-     </section>
-    
-     </div>
-    
-     <section class="temperature">
-    
-      <div class="screen">
-       <span class="digital">22</span>
-       <span class="degree">°C</span>
-      </div>
-    
-      <div class="Buttons">
-       <button class="minus"><img src="Icons/minus-control.svg"></button>
-       <button class="plus"><img src="Icons/plus-control.svg"></button>
-      </div>
-    
-     </section>
-
-    </div>
-
+                <div class="Buttons">
+                    <button class="minus"><img src="Icons/minus-control.svg"></button>
+                    <button class="plus"><img src="Icons/plus-control.svg"></button>
+                </div>
+            </section>
+        </div>
     `;
 
 });
-
 
 // Create TV sections
 
 TVs.forEach(TV => {
 
     TV.innerHTML += `
+        <section class="title">
+            <img src="Icons/tv.svg">
+            <span>Smart TV</span>
+        </section>
 
-    <section class="title">
+        <div class="main-container">
+            <section class="power">
+                <img class="off" src="Icons/Off.svg">
+                <img class="on" src="Icons/On.svg">
+                <span>Power</span>
+            </section>
 
-     <img src="Icons/tv.svg">
-     <span>Smart TV</span>
-    
-    </section>
-
-    <div class="main-container">
-    
-    <section class="power">
-    
-     <img class="off" src="Icons/Off.svg">
-     <img class="on" src="Icons/On.svg">
-
-     <span>Power</span>
-
-    </section>
-    
-    <section class="controls">
-    
-     <button class="up"><img src="Icons/up-control.svg"></button>
-     <button class="down"><img src="Icons/down-control.svg"></button>
-     <button class="right"><img src="Icons/plus-control.svg"></button>
-     <button class="left"><img src="Icons/minus-control.svg"></button>
-     <button class="OK">OK</button>
-
-    </section>
-
-    </div>
-
-  `;
+            <section class="controls">
+                <button class="up"><img src="Icons/up-control.svg"></button>
+                <button class="down"><img src="Icons/down-control.svg"></button>
+                <button class="right"><img src="Icons/plus-control.svg"></button>
+                <button class="left"><img src="Icons/minus-control.svg"></button>
+                <button class="OK">OK</button>
+            </section>
+        </div>
+    `;
 
 });
-
 
 // Create Microwave section
 
 Microwave.innerHTML += `
+    <section class="title">
+        <img src="Icons/microwave.svg">
+        <span>Microwave</span>
+    </section>
 
-  <section class="title">
-   <img src="Icons/microwave.svg">
-   <span>Microwave</span>
-  </section>
+    <div class="main-container">
+        <section class="power">
+            <img class="off" src="Icons/Off.svg">
+            <img class="on" src="Icons/On.svg">
+            <span>Power</span>
+        </section>
 
-  <div class="main-container">
-
-  <section class="power">
-    
-     <img class="off" src="Icons/Off.svg">
-     <img class="on" src="Icons/On.svg">
-
-     <span>Power</span>
-
-  </section>
-    
-  <section class="heat">
-
-   <span>Heating</span>
-
-    <img src="Icons/Control.svg">
-    <div class="control"><img class="arrow" src="Icons/arrow-control.svg"></div>
-  
-  </section>
-
-  </div>
-
+        <section class="heat">
+            <span>Heating</span>
+            <img src="Icons/Control.svg">
+            <div class="control"><img class="arrow" src="Icons/arrow-control.svg"></div>
+        </section>
+    </div>
 `;
-
-
 
 // Create Kettle section
 
 Kettle.innerHTML += `
+    <section class="title">
+        <img src="Icons/kettle.svg">
+        <span>Kettle</span>
+    </section>
 
-  <section class="title">
-   <img src="Icons/kettle.svg">
-   <span>Kettle</span>
-  </section>
+    <div class="main-container">
+        <section class="power">
+            <img class="off" src="Icons/Off.svg">
+            <img class="on" src="Icons/On.svg">
+            <span>Power</span>
+        </section>
 
-  <div class="main-container">
-    
-  <section class="power">
-    
-   <img class="off" src="Icons/Off.svg">
-   <img class="on" src="Icons/On.svg">
+        <ul class="presets">
+            <li class="lamp">
+                <section class="stroke">
+                    <div class="circle"></div>
+                </section>
+                <span>40°C ( Warm Water ) </span>
+            </li>
 
-   <span>Power</span>
+            <li class="lamp">
+                <section class="stroke">
+                    <div class="circle"></div>
+                </section>
+                <span>90°C ( Coffee - Tea )</span>
+            </li>
 
-  </section>
-    
-  <ul class="presets">
-    
-    <li class="lamp">
-     <section class="stroke">
-     <div class="circle"></div>
-     </section>
-     <span>40°C ( Warm Water ) </span>
-    </li>
-    
-    <li class="lamp">
-     <section class="stroke">
-     <div class="circle"></div>
-     </section>
-     <span>90°C ( Coffee - Tea )</span>
-    </li>
-    
-    <li class="lamp">
-     <section class="stroke">
-     <div class="circle"></div>
-     </section>
-     <span>100°C ( Boiling Water )</span>
-    </li>
-    
-  </ul>
-
-  </div>
-
+            <li class="lamp">
+                <section class="stroke">
+                    <div class="circle"></div>
+                </section>
+                <span>100°C ( Boiling Water )</span>
+            </li>
+        </ul>
+    </div>
 `;
-
-
 
 // Create Fan section
 
 Fan.innerHTML += `
-
-  <section class="title">
-   <img src="Icons/roof-fan.svg">
-   <span>Fan</span>
-  </section>
-    
-  <div class="main-container">
-
-   <div class="container">
-
-    <section class="power">
-    
-     <img class="off" src="Icons/Off.svg">
-     <img class="on" src="Icons/On.svg">
-
-     <span>Power</span>
-
+    <section class="title">
+        <img src="Icons/roof-fan.svg">
+        <span>Fan</span>
     </section>
-    
-    <section class="swing">
-    
-     <div class="toggle">
-     <div class="background"></div>
-     <div class="thumb"></div>
-     </div>
-    
-     <span>Swing</span>
 
-    </section>
-    
-   </div>
+    <div class="main-container">
+        <div class="container">
+            <section class="power">
+                <img class="off" src="Icons/Off.svg">
+                <img class="on" src="Icons/On.svg">
+                <span>Power</span>
+            </section>
 
-   <section class="heat">
+            <section class="swing">
+                <div class="toggle">
+                    <div class="background"></div>
+                    <div class="thumb"></div>
+                </div>
+                <span>Swing</span>
+            </section>
+        </div>
 
-    <span>Speed</span>
-
-    <img src="Icons/Control.svg">
-    <div class="control"><img class="arrow" src="Icons/arrow-control.svg"></div>
-
-   </section>
-    
-  </div>
-
+        <section class="heat">
+            <span>Speed</span>
+            <img src="Icons/Control.svg">
+            <div class="control"><img class="arrow" src="Icons/arrow-control.svg"></div>
+        </section>
+    </div>
 `;
-
 
 // Create Heater section
 
 Heater.innerHTML += `
+    <section class="title">
+        <img src="Icons/heater.svg">
+        <span>Water Heater</span>
+    </section>
 
-  <section class="title">
-   <img src="Icons/heater.svg">
-   <span>Water Heater</span>
-  </section>
+    <div class="main-container">
+        <section class="power">
+            <img class="off" src="Icons/Off.svg">
+            <img class="on" src="Icons/On.svg">
+            <span>Power</span>
+        </section>
 
-  <div class="main-container">
-
-  <section class="power">
-    
-   <img class="off" src="Icons/Off.svg">
-   <img class="on" src="Icons/On.svg">
-
-   <span>Power</span>
-
-  </section>
-    
-  <section class="heat">
-
-    <span>Temperature °C</span>
-
-    <img src="Icons/Control.svg">
-    <img src="Icons/degrees.svg">
-    <div class="control"><img class="arrow" src="Icons/arrow-control.svg"></div>
-  
-  </section>
-
-  </div>
-
+        <section class="heat">
+            <span>Temperature °C</span>
+            <img src="Icons/Control.svg">
+            <img src="Icons/degrees.svg">
+            <div class="control"><img class="arrow" src="Icons/arrow-control.svg"></div>
+        </section>
+    </div>
 `;
-
 
 const Lamps = document.querySelectorAll(".lighting .lamp");
 const Presets = document.querySelectorAll(".presets .lamp");
@@ -443,91 +335,117 @@ const Back = document.querySelector(".back");
 const BACK = document.querySelector(".Back");
 const States = document.querySelectorAll(".item .Info section:last-child span:last-child");
 
-
 function state() {
 
-if(details[0].querySelector(".tv .power").classList.contains("active")){
-States[0].innerHTML="On";}else{States[0].innerHTML="Off";};
+    if(details[0].querySelector(".tv .power").classList.contains("active")){
+        States[0].innerHTML="On";
+    }else{
+        States[0].innerHTML="Off";
+    };
 
-if(details[1].querySelector(".air-conditioner .power").classList.contains("active")){
-States[1].innerHTML="On";}else{States[1].innerHTML="Off";};
+    if(details[1].querySelector(".air-conditioner .power").classList.contains("active")){
+        States[1].innerHTML="On";
+    }else{
+        States[1].innerHTML="Off";
+    };
 
-let isAnyLampActive1 = false;
-details[2].querySelectorAll(".lighting .lamp").forEach(Lamp => {
+    let isAnyLampActive1 = false;
 
-if(Lamp.classList.contains("active")) {isAnyLampActive1 = true;}
+    details[2].querySelectorAll(".lighting .lamp").forEach(Lamp => {
 
-});
+        if(Lamp.classList.contains("active")) {
+            isAnyLampActive1 = true;
+        }
 
-States[2].innerHTML = isAnyLampActive1 ? "On" : "Off";
+    });
 
-let isAnyLampActive2 = false;
-details[3].querySelectorAll(".lighting .lamp").forEach(Lamp => {
+    States[2].innerHTML = isAnyLampActive1 ? "On" : "Off";
 
-if(Lamp.classList.contains("active")) {isAnyLampActive2 = true;}
+    let isAnyLampActive2 = false;
 
-});
+    details[3].querySelectorAll(".lighting .lamp").forEach(Lamp => {
 
-States[3].innerHTML = isAnyLampActive2 ? "On" : "Off";
+        if(Lamp.classList.contains("active")) {
+            isAnyLampActive2 = true;
+        }
 
-if(details[4].querySelector(".microwave .power").classList.contains("active")){
-States[4].innerHTML="On";}else{States[4].innerHTML="Off";};
+    });
 
-if(details[5].querySelector(".heater .power").classList.contains("active")){
-States[5].innerHTML="On";}else{States[5].innerHTML="Off";};
+    States[3].innerHTML = isAnyLampActive2 ? "On" : "Off";
+
+    if(details[4].querySelector(".microwave .power").classList.contains("active")){
+        States[4].innerHTML="On";
+    }else{
+        States[4].innerHTML="Off";
+    };
+
+    if(details[5].querySelector(".heater .power").classList.contains("active")){
+        States[5].innerHTML="On";
+    }else{
+        States[5].innerHTML="Off";
+    };
 
 }
 
 state();
 
-
 Sections.forEach((Section,index) => {
 
-Section.style.animation=`Show 0.5s forwards ${index*0.1}s`;
+    Section.style.animation=`Show 0.5s forwards ${index*0.1}s`;
 
-Section.addEventListener("click",() => {
+    Section.addEventListener("click",() => {
 
-Section.classList.add("active");
-setTimeout(() => {SectionContainer.classList.remove("active");},300);
+        Section.classList.add("active");
 
-setTimeout(() => {
+        setTimeout(() => {
+            SectionContainer.classList.remove("active");
+        },300);
 
- ItemContainer.classList.add("active");
- if(index === 0){ItemList.classList.add("active");}else{Slides[index-1].classList.add("active");};
- SectionList.classList.remove("active");
+        setTimeout(() => {
 
-},500);
+            ItemContainer.classList.add("active");
+
+            if(index === 0){
+                ItemList.classList.add("active");
+            }else{
+                Slides[index-1].classList.add("active");
+            };
+
+            SectionList.classList.remove("active");
+
+        },500);
+
+    });
 
 });
-
-});
-
 
 let N;
 
-
 details.forEach(detail => {
 
- detail.querySelectorAll('.section').forEach((el, i) => {
+    detail.querySelectorAll('.section').forEach((el, i) => {
 
-  el.style.animation = `Show 1s cubic-bezier(0.5, 0.5, 0, 1) forwards ${i * 0.1}s`;
+        el.style.animation = `Show 1s cubic-bezier(0.5, 0.5, 0, 1) forwards ${i * 0.1}s`;
 
- });
+    });
 
 });
-
 
 function Resize() {
 
-document.querySelectorAll('.item').forEach((el, index) => {
+    document.querySelectorAll('.item').forEach((el, index) => {
 
- if(window.innerWidth <= 700){N=2;}else{N=3;}
+        if(window.innerWidth <= 700){
+            N=2;
+        }else{
+            N=3;
+        }
 
- const delay = Math.floor(index / N) * 0.1;
+        const delay = Math.floor(index / N) * 0.1;
 
- el.style.animation = `Show 1s cubic-bezier(0.5, 0.5, 0, 1) forwards ${delay}s`;
-    
-});
+        el.style.animation = `Show 1s cubic-bezier(0.5, 0.5, 0, 1) forwards ${delay}s`;
+
+    });
 
 }
 
@@ -537,95 +455,130 @@ window.addEventListener("resize",Resize);
 
 Items.forEach((Item,index) => {
 
-Item.querySelector(".content").addEventListener("click",() => {
+    Item.querySelector(".content").addEventListener("click",() => {
 
-Item.classList.add("active");
+        Item.classList.add("active");
 
-Items.forEach(Item => {Item.querySelector(".content").style.pointerEvents="none";});
+        Items.forEach(Item => {
+            Item.querySelector(".content").style.pointerEvents="none";
+        });
 
-setTimeout(() => {
+        setTimeout(() => {
 
- ItemContainer.classList.remove("active");
- Item.classList.remove("active");
- Details.classList.add("active");
- details[index].classList.add("active");
- setTimeout(() => {ItemList.classList.remove("active");Items.forEach(Item => {Item.querySelector(".content").style.pointerEvents="auto";});},300);
+            ItemContainer.classList.remove("active");
+            Item.classList.remove("active");
+            Details.classList.add("active");
+            details[index].classList.add("active");
 
-},1000);
+            setTimeout(() => {
+                ItemList.classList.remove("active");
+
+                Items.forEach(Item => {
+                    Item.querySelector(".content").style.pointerEvents="auto";
+                });
+
+            },300);
+
+        },1000);
+
+    });
 
 });
-
-});
-
 
 BACK.addEventListener("click",() => {
 
- Slides.forEach(Slide => {Slide.classList.remove("active");});
+    Slides.forEach(Slide => {
+        Slide.classList.remove("active");
+    });
 
- ItemContainer.classList.remove("active");
+    ItemContainer.classList.remove("active");
 
- Sections.forEach(Section => {Section.classList.remove("active");});
- SectionContainer.classList.add("active");
- SectionList.classList.add("active");
-  
- setTimeout(() => {ItemList.classList.remove("active");},300);
+    Sections.forEach(Section => {
+        Section.classList.remove("active");
+    });
+
+    SectionContainer.classList.add("active");
+    SectionList.classList.add("active");
+
+    setTimeout(() => {
+        ItemList.classList.remove("active");
+    },300);
 
 });
 
-
 Back.addEventListener("click",() => {
 
-state();
+    state();
 
-setTimeout(() => {
+    setTimeout(() => {
 
- ItemContainer.classList.add("active");
- ItemList.classList.add("active");
- Details.classList.remove("active");
- details.forEach(detail => {detail.classList.remove("active");});
+        ItemContainer.classList.add("active");
+        ItemList.classList.add("active");
+        Details.classList.remove("active");
 
-},300);
+        details.forEach(detail => {
+            detail.classList.remove("active");
+        });
+
+    },300);
 
 });
 
 Lamps.forEach(Lamp => {
-Lamp.querySelector(".stroke").addEventListener("click",() => {
 
-if(Lamp.classList.contains("active")){
-Lamp.classList.remove("active");}
-else{Lamp.classList.add("active");};
+    Lamp.querySelector(".stroke").addEventListener("click",() => {
 
-});});
+        if(Lamp.classList.contains("active")){
+            Lamp.classList.remove("active");
+        }else{
+            Lamp.classList.add("active");
+        };
 
+    });
+
+});
 
 Presets.forEach(Preset => {
-Preset.addEventListener("click",() => {
 
-Presets.forEach(Preset => {
-Preset.classList.remove("active");});
+    Preset.addEventListener("click",() => {
 
-Preset.classList.add("active");
+        Presets.forEach(Preset => {
+            Preset.classList.remove("active");
+        });
 
-});});
+        Preset.classList.add("active");
+
+    });
+
+});
 
 Powers.forEach(Power => {
-Power.addEventListener("click",() => {
 
-if(Power.classList.contains("active")){
-Power.classList.remove("active");}
-else{Power.classList.add("active");};
+    Power.addEventListener("click",() => {
 
-});});
+        if(Power.classList.contains("active")){
+            Power.classList.remove("active");
+        }else{
+            Power.classList.add("active");
+        };
+
+    });
+
+});
 
 Toggles.forEach(Toggle => {
-Toggle.addEventListener("click",() => {
 
-if(Toggle.classList.contains("active")){
-Toggle.classList.remove("active");}
-else{Toggle.classList.add("active");};
+    Toggle.addEventListener("click",() => {
 
-});});
+        if(Toggle.classList.contains("active")){
+            Toggle.classList.remove("active");
+        }else{
+            Toggle.classList.add("active");
+        };
 
+    });
+
+});
 
 // Control Button
 ControlButtons.forEach(ControlButton => {
